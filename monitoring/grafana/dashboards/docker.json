@@ -1,0 +1,32 @@
+{
+  "dashboard": {
+    "title": "Docker Containers - TP6",
+    "tags": ["docker", "mlops"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "CPU Usage",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [{
+          "expr": "rate(container_cpu_usage_seconds_total{name=~\"tp6-.*\"}[5m]) * 100",
+          "legendFormat": "{{name}}"
+        }]
+      },
+      {
+        "id": 2,
+        "title": "Memory Usage",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [{
+          "expr": "container_memory_usage_bytes{name=~\"tp6-.*\"}",
+          "legendFormat": "{{name}}"
+        }]
+      }
+    ],
+    "refresh": "5s",
+    "time": {"from": "now-15m", "to": "now"},
+    "schemaVersion": 36
+  }
+}

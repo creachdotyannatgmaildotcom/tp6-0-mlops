@@ -1,0 +1,40 @@
+# monitoring/prometheus.yml
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'mlops-tp6'
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Docker containers (via cAdvisor)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+
+  # Host system (via Node Exporter)
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node-exporter:9100']
+
+  # MinIO metrics
+  - job_name: 'minio'
+    metrics_path: /minio/v2/metrics/cluster
+    static_configs:
+      - targets: ['minio:9000']
+
+  # Prefect API (basic health)
+  - job_name: 'prefect'
+    metrics_path: /api/health
+    static_configs:
+      - targets: ['prefect-server:4200']
+
+  # MLflow (basic health)
+  - job_name: 'mlflow'
+    metrics_path: /health
+    static_configs:
+      - targets: ['mlflow:5000']

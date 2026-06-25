@@ -1,0 +1,58 @@
+# Virtual environment (uv)
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version  # optionnel : forcer une version Python, commit-le ; sinon ignore
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+
+# MLflow local (tracking + artifacts locaux)
+mlruns/
+mlflow.db
+mlartifacts/  # si jamais MLflow crée ce dossier
+
+# Modèles locaux et caches Hugging Face (gros fichiers !)
+models/
+.cache/
+~/.cache/huggingface/  # ou juste le dossier hub 
+.huggingface/
+
+# MinIO data (Docker volume local)
+minio_data/
+
+# Docker  pour MinIO
+.docker/
+
+# Secrets et variables d'environnement
+.env
+*.env
+
+# Jupyter notebooks checkpoints et outputs
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Logs et fichiers temporaires
+*.log
+tmp/
+temp/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/settings.json  # garder .vscode/launch.json pour partager des configs debug
+.idea/
+
+# Datasets 
+data/
+datasets/
+*.csv
+*.jsonl
+*.parquet
